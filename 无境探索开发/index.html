@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="无境探索 - 探索未知，分享精彩。旅行、摄影、美食、住宿等话题的交流平台。">
+    <meta name="keywords" content="旅行,摄影,美食,住宿,探索,论坛,社区">
+    <meta name="author" content="无境探索团队">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="msapplication-TileColor" content="#3b82f6">
+    <title>无境探索 - 探索未知，分享精彩</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="forum-assets/css/style.css">
+    <!-- 无障碍支持 -->
+    <style>
+        /* 焦点样式优化 */
+        *:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* 高对比度模式支持 */
+        @media (prefers-contrast: high) {
+
+            .nav-link,
+            .category-link {
+                border: 1px solid transparent;
+            }
+
+            .nav-link:focus,
+            .category-link:focus {
+                border-color: var(--primary-color);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar py-3 px-4" aria-label="主导航">
+        <div class="container mx-auto flex items-center justify-between">
+            <!-- 左侧：网站标志 -->
+            <div class="flex items-center gap-4">
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button type="button" id="menu-toggle" class="nav-icon-btn focus:outline-none" aria-expanded="false"
+                        aria-controls="mobile-menu" aria-label="切换菜单">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                <!-- 网站标志 -->
+                <a href="index.html" class="navbar-brand" aria-label="返回首页">
+                    <img src="forum-assets/images/Logo.jpg" alt="无境探索" class="h-14 w-auto" loading="lazy" width="56"
+                        height="56">
+                    <span>无境探索</span>
+                </a>
+            </div>
+
+            <!-- 中间：搜索栏（仅桌面端） -->
+            <div class="search-bar hidden md:block">
+                <form id="search-form" action="pages/search.html" method="get" role="search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <label for="search-input" class="sr-only">搜索</label>
+                    <input id="search-input" type="text" name="q" placeholder="搜索帖子、用户或标签..." autocomplete="off"
+                        aria-label="搜索内容" aria-describedby="search-suggestions">
+                    <div id="search-suggestions" class="search-suggestions" style="display: none;" role="listbox"
+                        aria-label="搜索建议"></div>
+                </form>
+            </div>
+
+            <!-- 右侧：导航链接和功能按钮 -->
+            <div class="flex items-center gap-3">
+                <!-- 导航链接（仅桌面端） -->
+                <ul class="navbar-nav hidden md:flex" role="menubar">
+                    <li class="nav-item" role="none">
+                        <a href="index.html" class="nav-link active" aria-current="page" role="menuitem"><i
+                                class="fas fa-home mr-1" aria-hidden="true"></i> 首页</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="pages/hot.html" class="nav-link" role="menuitem"><i class="fas fa-fire mr-1"
+                                aria-hidden="true"></i> 热门</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="pages/categories.html" class="nav-link" role="menuitem"><i class="fas fa-th-large mr-1"
+                                aria-hidden="true"></i> 分类</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="pages/recommendations.html" class="nav-link" role="menuitem"><i
+                                class="fas fa-star mr-1" aria-hidden="true"></i> 推荐</a>
+                    </li>
+                </ul>
+
+                <!-- 功能按钮 -->
+                <div class="flex items-center gap-2">
+                    <!-- 深色模式切换 -->
+                    <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="切换主题" title="切换深色/浅色模式">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+
+                    <!-- 个人中心 -->
+                    <div class="nav-item" role="none">
+                        <a href="pages/profile.html" class="nav-link nav-icon-btn" role="menuitem" aria-label="个人中心">
+                            <i class="fas fa-user-circle" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- 用户菜单 -->
+                    <div class="user-menu flex items-center gap-2">
+                        <a href="pages/login.html" class="nav-link btn-outline" role="menuitem"><i
+                                class="fas fa-sign-in-alt mr-1" aria-hidden="true"></i> 登录</a>
+                        <a href="pages/register.html" class="nav-link btn-primary" role="menuitem"><i
+                                class="fas fa-user-plus mr-1" aria-hidden="true"></i> 注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端搜索栏 -->
+        <div class="mobile-search-bar md:hidden mt-3" role="search">
+            <form action="pages/search.html" method="get">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <label for="mobile-search-input" class="sr-only">搜索</label>
+                <input id="mobile-search-input" type="text" name="q" placeholder="搜索帖子、用户或标签..." autocomplete="off"
+                    aria-label="搜索内容">
+            </form>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden px-4 py-2" aria-labelledby="menu-toggle" role="navigation">
+            <ul class="navbar-nav flex flex-col gap-1">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active block py-3 px-4" aria-current="page"><i
+                            class="fas fa-home mr-2" aria-hidden="true"></i> 首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/hot.html" class="nav-link block py-3 px-4"><i class="fas fa-fire mr-2"
+                            aria-hidden="true"></i> 热门</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/categories.html" class="nav-link block py-3 px-4"><i class="fas fa-th-large mr-2"
+                            aria-hidden="true"></i>
+                        分类</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/recommendations.html" class="nav-link block py-3 px-4"><i class="fas fa-star mr-2"
+                            aria-hidden="true"></i> 推荐</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/latest.html" class="nav-link block py-3 px-4"><i class="fas fa-clock mr-2"
+                            aria-hidden="true"></i> 最新</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/photography.html" class="nav-link block py-3 px-4"><i
+                            class="fas fa-camera-retro mr-2" aria-hidden="true"></i> 摄影分享</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/experience.html" class="nav-link block py-3 px-4"><i class="fas fa-lightbulb mr-2"
+                            aria-hidden="true"></i> 经验分享</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/profile.html" class="nav-link block py-3 px-4"><i class="fas fa-user-circle mr-2"
+                            aria-hidden="true"></i> 个人中心</a>
+                </li>
+                <li class="nav-item flex gap-2 pt-2 border-t">
+                    <a href="pages/login.html" class="nav-link btn-outline flex-1 text-center" role="menuitem"><i
+                            class="fas fa-sign-in-alt mr-1" aria-hidden="true"></i> 登录</a>
+                    <a href="pages/register.html" class="nav-link btn-primary flex-1 text-center" role="menuitem"><i
+                            class="fas fa-user-plus mr-1" aria-hidden="true"></i> 注册</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区 -->
+    <div class="container mx-auto mt-6 flex flex-wrap">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" aria-labelledby="sidebar-title">
+            <h2 id="sidebar-title" class="sr-only">侧边栏</h2>
+            <!-- 热搜排行 -->
+            <div class="sidebar-section" role="region" aria-labelledby="hot-search-title">
+                <div class="sidebar-header" id="hot-search-title">
+                    热搜排行
+                </div>
+                <div class="sidebar-content">
+                    <ul class="hot-search-list space-y-3" aria-label="热搜关键词列表">
+                        <li class="hot-search-item flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span
+                                    class="hot-search-rank bg-red-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs mr-3">1</span>
+                                <a href="pages/search.html?q=2025年旅行趋势"
+                                    class="hot-search-keyword hover:text-primary-color transition-colors duration-200">2025年旅行趋势</a>
+                            </div>
+                            <span class="hot-search-count text-xs text-gray-500">12,345</span>
+                        </li>
+                        <li class="hot-search-item flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span
+                                    class="hot-search-rank bg-red-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs mr-3">2</span>
+                                <a href="pages/search.html?q=冬季摄影技巧"
+                                    class="hot-search-keyword hover:text-primary-color transition-colors duration-200">冬季摄影技巧</a>
+                            </div>
+                            <span class="hot-search-count text-xs text-gray-500">9,876</span>
+                        </li>
+                        <li class="hot-search-item flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span
+                                    class="hot-search-rank bg-red-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs mr-3">3</span>
+                                <a href="pages/search.html?q=东南亚自由行"
+                                    class="hot-search-keyword hover:text-primary-color transition-colors duration-200">东南亚自由行</a>
+                            </div>
+                            <span class="hot-search-count text-xs text-gray-500">8,765</span>
+                        </li>
+                        <li class="hot-search-item flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span
+                                    class="hot-search-rank bg-orange-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs mr-3">4</span>
+                                <a href="pages/search.html?q=户外装备推荐"
+                                    class="hot-search-keyword hover:text-primary-color transition-colors duration-200">户外装备推荐</a>
+                            </div>
+                            <span class="hot-search-count text-xs text-gray-500">7,654</span>
+                        </li>
+                        <li class="hot-search-item flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span
+                                    class="hot-search-rank bg-orange-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs mr-3">5</span>
+                                <a href="pages/search.html?q=全球美食攻略"
+                                    class="hot-search-keyword hover:text-primary-color transition-colors duration-200">全球美食攻略</a>
+                            </div>
+                            <span class="hot-search-count text-xs text-gray-500">6,543</span>
+                        </li>
+                        <li class="hot-search-item flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span
+                                    class="hot-search-rank bg-green-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs mr-3">6</span>
+                                <a href="pages/search.html?q=小众旅行地"
+                                    class="hot-search-keyword hover:text-primary-color transition-colors duration-200">小众旅行地</a>
+                            </div>
+                            <span class="hot-search-count text-xs text-gray-500">5,432</span>
+                        </li>
+                        <li class="hot-search-item flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span
+                                    class="hot-search-rank bg-green-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs mr-3">7</span>
+                                <a href="pages/search.html?q=旅行摄影器材"
+                                    class="hot-search-keyword hover:text-primary-color transition-colors duration-200">旅行摄影器材</a>
+                            </div>
+                            <span class="hot-search-count text-xs text-gray-500">4,321</span>
+                        </li>
+                    </ul>
+                    <a href="pages/search.html"
+                        class="text-sm text-blue-500 hover:text-blue-700 flex items-center justify-center mt-4">
+                        查看全部 <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 分类列表 -->
+            <div class="sidebar-section" role="region" aria-labelledby="category-title">
+                <div class="sidebar-header" id="category-title">
+                    论坛分类
+                </div>
+                <div class="sidebar-content">
+                    <ul class="category-list" role="navigation" aria-label="论坛分类">
+                        <li class="category-item">
+                            <a href="#" class="category-link active">
+                                <span><i class="fas fa-globe-asia mr-2"></i>旅行探索</span>
+                                <span class="category-stats">1,234</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span><i class="fas fa-camera-retro mr-2"></i>摄影分享</span>
+                                <span class="category-stats">856</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span><i class="fas fa-utensils mr-2"></i>美食推荐</span>
+                                <span class="category-stats">2,341</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span><i class="fas fa-hotel mr-2"></i>住宿体验</span>
+                                <span class="category-stats">576</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="pages/route.html" class="category-link">
+                                <span><i class="fas fa-map-marked-alt mr-2"></i>路线规划</span>
+                                <span class="category-stats">789</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="pages/travel-buddies.html" class="category-link">
+                                <span><i class="fas fa-users mr-2"></i>结伴同行</span>
+                                <span class="category-stats">432</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="pages/help-requests.html" class="category-link">
+                                <span><i class="fas fa-question-circle mr-2"></i>问题求助</span>
+                                <span class="category-stats">678</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span><i class="fas fa-lightbulb mr-2"></i>经验分享</span>
+                                <span class="category-stats">1,123</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 快速导航 -->
+            <div class="sidebar-section" role="region" aria-labelledby="quick-nav-title">
+                <div class="sidebar-header" id="quick-nav-title">
+                    快速导航
+                </div>
+                <div class="sidebar-content">
+                    <ul class="quick-nav-list" role="navigation" aria-label="快速导航链接">
+                        <li class="quick-nav-item">
+                            <a href="pages/hot.html" class="quick-nav-link">
+                                <i class="fas fa-fire mr-2"></i>热门话题
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/latest.html" class="quick-nav-link">
+                                <i class="fas fa-clock mr-2"></i>最新发布
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/categories.html" class="quick-nav-link">
+                                <i class="fas fa-th-large mr-2"></i>全部分类
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/recommendations.html" class="quick-nav-link">
+                                <i class="fas fa-star mr-2"></i>推荐内容
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/photography.html" class="quick-nav-link">
+                                <i class="fas fa-camera-retro mr-2"></i>摄影分享
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/experience.html" class="quick-nav-link">
+                                <i class="fas fa-lightbulb mr-2"></i>经验分享
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/food.html" class="quick-nav-link">
+                                <i class="fas fa-utensils mr-2"></i>美食推荐
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/accommodation.html" class="quick-nav-link">
+                                <i class="fas fa-hotel mr-2"></i>住宿体验
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/route.html" class="quick-nav-link">
+                                <i class="fas fa-map-marked-alt mr-2"></i>路线规划
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/travel-buddies.html" class="quick-nav-link">
+                                <i class="fas fa-user-friends mr-2"></i>结伴同行
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/help-requests.html" class="quick-nav-link">
+                                <i class="fas fa-question-circle mr-2"></i>问题求助
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/create-help.html" class="quick-nav-link">
+                                <i class="fas fa-plus-circle mr-2"></i>创建求助
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/help.html" class="quick-nav-link">
+                                <i class="fas fa-question mr-2"></i>帮助中心
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/messages.html" class="quick-nav-link">
+                                <i class="fas fa-envelope mr-2"></i>私信
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/profile.html" class="quick-nav-link">
+                                <i class="fas fa-user mr-2"></i>个人资料
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/collections.html" class="quick-nav-link">
+                                <i class="fas fa-bookmark mr-2"></i>我的收藏
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/history.html" class="quick-nav-link">
+                                <i class="fas fa-history mr-2"></i>浏览历史
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/settings.html" class="quick-nav-link">
+                                <i class="fas fa-cog mr-2"></i>设置
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/login.html" class="quick-nav-link">
+                                <i class="fas fa-sign-in-alt mr-2"></i>登录
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/register.html" class="quick-nav-link">
+                                <i class="fas fa-user-plus mr-2"></i>注册
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/password-reset.html" class="quick-nav-link">
+                                <i class="fas fa-key mr-2"></i>密码重置
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/about.html" class="quick-nav-link">
+                                <i class="fas fa-info-circle mr-2"></i>关于我们
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/contact.html" class="quick-nav-link">
+                                <i class="fas fa-phone mr-2"></i>联系我们
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/terms.html" class="quick-nav-link">
+                                <i class="fas fa-file-contract mr-2"></i>使用条款
+                            </a>
+                        </li>
+                        <li class="quick-nav-item">
+                            <a href="pages/privacy.html" class="quick-nav-link">
+                                <i class="fas fa-shield-alt mr-2"></i>隐私政策
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容 -->
+        <main class="main-content" aria-labelledby="main-content-title">
+            <!-- 面包屑导航 -->
+            <nav class="breadcrumb" aria-label="面包屑">
+                <ol class="breadcrumb-list">
+                    <li class="breadcrumb-item">
+                        <a href="index.html" class="breadcrumb-link">首页</a>
+                    </li>
+                    <li class="breadcrumb-item" aria-current="page">
+                        <span class="text-gray-900">旅行探索</span>
+                    </li>
+                </ol>
+            </nav>
+
+            <h1 id="main-content-title" class="sr-only">旅行探索板块</h1>
+
+            <!-- 热门标签 -->
+            <div class="tags-container mb-6" role="region" aria-labelledby="tags-title">
+                <h2 id="tags-title" class="tags-label">热门标签：</h2>
+                <div class="tags-list" aria-label="热门标签列表">
+                    <a href="pages/search.html?q=国内旅行" class="tag-item">#国内旅行</a>
+                    <a href="pages/search.html?q=自驾游" class="tag-item">#自驾游</a>
+                    <a href="pages/search.html?q=徒步" class="tag-item">#徒步</a>
+                    <a href="pages/search.html?q=摄影" class="tag-item">#摄影</a>
+                    <a href="pages/search.html?q=美食" class="tag-item">#美食</a>
+                    <a href="pages/search.html?q=住宿" class="tag-item">#住宿</a>
+                    <a href="pages/search.html?q=背包客" class="tag-item">#背包客</a>
+                    <a href="pages/search.html?q=自由行" class="tag-item">#自由行</a>
+                </div>
+            </div>
+
+            <!-- 推荐内容 -->
+            <div class="recommendations mb-6" role="region" aria-labelledby="recommendations-title">
+                <div class="recommendations-header" id="recommendations-title">
+                    <h2 class="recommendations-title flex items-center">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>推荐内容
+                    </h2>
+                    <a href="pages/recommendations.html"
+                        class="view-all-link text-sm text-primary-color hover:text-primary-hover transition-colors duration-200">
+                        查看全部 <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                    </a>
+                </div>
+                <div class="recommendations-grid" aria-label="推荐内容列表">
+                    <!-- 推荐卡片 1 -->
+                    <article class="recommendation-card" role="article">
+                        <div class="recommendation-image-wrapper">
+                            <img src="https://picsum.photos/400/250?random=20" alt="推荐内容图片" class="recommendation-image"
+                                loading="lazy" width="400" height="250">
+                            <span class="recommendation-category">摄影分享</span>
+                        </div>
+                        <div class="recommendation-content">
+                            <h3 class="recommendation-title">
+                                <a href="post-detail.html?id=6" class="recommendation-title-link">
+                                    春季摄影指南：如何捕捉最美的春日风光
+                                </a>
+                            </h3>
+                            <div class="recommendation-meta">
+                                <span class="recommendation-author">摄影师小王</span>
+                                <span class="recommendation-time">2天前</span>
+                            </div>
+                            <div class="recommendation-stats">
+                                <span class="recommendation-stat">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i> 1.2k
+                                </span>
+                                <span class="recommendation-stat">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i> 42
+                                </span>
+                                <span class="recommendation-stat">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i> 156
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 推荐卡片 2 -->
+                    <article class="recommendation-card" role="article">
+                        <div class="recommendation-image-wrapper">
+                            <img src="https://picsum.photos/400/250?random=21" alt="推荐内容图片" class="recommendation-image"
+                                loading="lazy" width="400" height="250">
+                            <span class="recommendation-category">美食推荐</span>
+                        </div>
+                        <div class="recommendation-content">
+                            <h3 class="recommendation-title">
+                                <a href="post-detail.html?id=7" class="recommendation-title-link">
+                                    东京街头美食地图：当地人最爱去的5家小吃店
+                                </a>
+                            </h3>
+                            <div class="recommendation-meta">
+                                <span class="recommendation-author">美食探险家</span>
+                                <span class="recommendation-time">5天前</span>
+                            </div>
+                            <div class="recommendation-stats">
+                                <span class="recommendation-stat">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i> 2.1k
+                                </span>
+                                <span class="recommendation-stat">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i> 89
+                                </span>
+                                <span class="recommendation-stat">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i> 234
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 推荐卡片 3 -->
+                    <article class="recommendation-card" role="article">
+                        <div class="recommendation-image-wrapper">
+                            <img src="https://picsum.photos/400/250?random=22" alt="推荐内容图片" class="recommendation-image"
+                                loading="lazy" width="400" height="250">
+                            <span class="recommendation-category">住宿体验</span>
+                        </div>
+                        <div class="recommendation-content">
+                            <h3 class="recommendation-title">
+                                <a href="post-detail.html?id=8" class="recommendation-title-link">
+                                    住进森林里：全球10家最具特色的树屋酒店
+                                </a>
+                            </h3>
+                            <div class="recommendation-meta">
+                                <span class="recommendation-author">旅行达人小明</span>
+                                <span class="recommendation-time">1周前</span>
+                            </div>
+                            <div class="recommendation-stats">
+                                <span class="recommendation-stat">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i> 3.5k
+                                </span>
+                                <span class="recommendation-stat">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i> 123
+                                </span>
+                                <span class="recommendation-stat">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i> 456
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 帖子列表 -->
+            <div class="post-list" aria-label="帖子列表">
+                <div class="post-header">
+                    <h2 class="post-title"><i class="fas fa-globe-asia mr-2" aria-hidden="true"></i>旅行探索</h2>
+                    <button class="create-post-btn" aria-label="发布新帖子">
+                        <i class="fas fa-plus mr-2" aria-hidden="true"></i>发布帖子
+                    </button>
+                </div>
+
+                <!-- 帖子卡片 1 -->
+                <article class="post-card real-content" role="article" style="display: none;">
+                    <div class="post-content">
+                        <div class="post-info">
+                            <div class="post-meta" aria-label="帖子元信息">
+                                <span class="post-author">旅行达人小明</span>
+                                <span class="post-time"><i class="far fa-clock mr-1" aria-hidden="true"></i><time
+                                        datetime="2025-12-18T14:00:00+08:00">2小时前</time></span>
+                                <span class="post-category">路线分享</span>
+                            </div>
+                            <h3 class="sr-only">帖子标题</h3>
+                            <a href="post-detail.html?id=1" class="post-title-link"
+                                aria-label="阅读完整帖子：2024年最值得去的十大旅行目的地，第一名竟然是这里！">2024年最值得去的十大旅行目的地，第一名竟然是这里！</a>
+                            <p class="post-excerpt">
+                                2024年已经过去了一半，是时候规划下半年的旅行计划了。今天我要给大家分享的是2024年最值得去的十大旅行目的地，这些地方有的以自然风光著称，有的以人文历史闻名，每一个都值得你亲自前往体验...
+                            </p>
+                            <div class="post-actions" aria-label="帖子操作">
+                                <button class="post-action like-btn" aria-label="点赞，当前128个赞" aria-pressed="false">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i>
+                                    <span class="like-count">128</span>
+                                </button>
+                                <button class="post-action" aria-label="评论，当前45条评论">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i>
+                                    <span>45</span>
+                                </button>
+                                <button class="post-action bookmark-btn" aria-label="收藏帖子" aria-pressed="false">
+                                    <i class="far fa-bookmark mr-1" aria-hidden="true"></i>
+                                    <span>收藏</span>
+                                </button>
+                                <span class="post-action" aria-label="查看次数，当前1,234次">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i>
+                                    <span>1,234</span>
+                                </span>
+                            </div>
+                        </div>
+                        <img src="https://picsum.photos/600/400?random=10" alt="2024年最值得去的旅行目的地" class="post-image"
+                            loading="lazy" width="600" height="400">
+                    </div>
+                </article>
+
+                <!-- 帖子卡片 2 -->
+                <article class="post-card" role="article">
+                    <div class="post-content">
+                        <div class="post-info">
+                            <div class="post-meta">
+                                <span class="post-author">背包客小李</span>
+                                <span class="post-time"><i class="far fa-clock mr-1"></i>5小时前</span>
+                                <span class="post-category">经验分享</span>
+                            </div>
+                            <a href="post-detail.html?id=2" class="post-title-link">一个人背包旅行的10个实用技巧，让你的旅途更安全更愉快</a>
+                            <p class="post-excerpt">一个人背包旅行虽然自由，但也面临着许多挑战。作为一个有5年 solo
+                                旅行经验的背包客，今天我要分享10个实用的技巧，帮助你在独自旅行时更安全、更愉快地享受旅程...</p>
+                            <div class="post-actions">
+                                <div class="post-action like-btn" aria-label="点赞，当前89个赞" aria-pressed="false">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i>
+                                    <span class="like-count">89</span>
+                                </div>
+                                <div class="post-action" aria-label="评论，当前23条评论">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i>
+                                    <span>23</span>
+                                </div>
+                                <div class="post-action bookmark-btn" aria-label="收藏帖子" aria-pressed="false">
+                                    <i class="far fa-bookmark mr-1" aria-hidden="true"></i>
+                                    <span>收藏</span>
+                                </div>
+                                <div class="post-action" aria-label="查看次数，当前876次">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i>
+                                    <span>876</span>
+                                </div>
+                            </div>
+                        </div>
+                        <img src="https://picsum.photos/600/400?random=11" alt="一个人背包旅行的实用技巧" class="post-image">
+                    </div>
+                </article>
+
+                <!-- 帖子卡片 3 -->
+                <article class="post-card" role="article">
+                    <div class="post-content">
+                        <div class="post-info">
+                            <div class="post-meta">
+                                <span class="post-author">摄影师小王</span>
+                                <span class="post-time"><i class="far fa-clock mr-1"></i>昨天</span>
+                                <span class="post-category">摄影分享</span>
+                            </div>
+                            <a href="post-detail.html?id=3" class="post-title-link">【摄影分享】如何用手机拍出旅行大片，专业摄影师都在用的技巧</a>
+                            <p class="post-excerpt">
+                                现在的智能手机拍照功能越来越强大，即使没有专业相机，也能拍出令人惊艳的旅行照片。今天我就来分享几个专业摄影师都在用的手机摄影技巧，让你的旅行照片瞬间提升一个档次...</p>
+                            <div class="post-actions">
+                                <div class="post-action like-btn" aria-label="点赞，当前156个赞" aria-pressed="false">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i>
+                                    <span class="like-count">156</span>
+                                </div>
+                                <div class="post-action" aria-label="评论，当前67条评论">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i>
+                                    <span>67</span>
+                                </div>
+                                <div class="post-action bookmark-btn" aria-label="收藏帖子" aria-pressed="false">
+                                    <i class="far fa-bookmark mr-1" aria-hidden="true"></i>
+                                    <span>收藏</span>
+                                </div>
+                                <div class="post-action" aria-label="查看次数，当前2,341次">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i>
+                                    <span>2,341</span>
+                                </div>
+                            </div>
+                        </div>
+                        <img src="https://picsum.photos/600/400?random=12" alt="用手机拍出旅行大片的技巧" class="post-image">
+                    </div>
+                </article>
+
+                <!-- 帖子卡片 4 -->
+                <article class="post-card" role="article">
+                    <div class="post-content">
+                        <div class="post-info">
+                            <div class="post-meta">
+                                <span class="post-author">美食探险家</span>
+                                <span class="post-time"><i class="far fa-clock mr-1"></i>3天前</span>
+                                <span class="post-category">美食推荐</span>
+                            </div>
+                            <a href="post-detail.html?id=4" class="post-title-link">成都必吃美食攻略，本地人才知道的10家地道川菜馆</a>
+                            <p class="post-excerpt">
+                                说到成都，不得不提的就是那里的美食。作为一个在成都生活了5年的吃货，今天我要给大家推荐10家本地人最爱去的地道川菜馆，这些地方没有华丽的装修，没有响亮的名气，但绝对能让你品尝到最正宗的成都味道...
+                            </p>
+                            <div class="post-actions">
+                                <div class="post-action like-btn" aria-label="点赞，当前234个赞" aria-pressed="false">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i>
+                                    <span class="like-count">234</span>
+                                </div>
+                                <div class="post-action" aria-label="评论，当前89条评论">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i>
+                                    <span>89</span>
+                                </div>
+                                <div class="post-action bookmark-btn" aria-label="收藏帖子" aria-pressed="false">
+                                    <i class="far fa-bookmark mr-1" aria-hidden="true"></i>
+                                    <span>收藏</span>
+                                </div>
+                                <div class="post-action" aria-label="查看次数，当前3,456次">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i>
+                                    <span>3,456</span>
+                                </div>
+                            </div>
+                        </div>
+                        <img src="https://picsum.photos/600/400?random=13" alt="成都必吃美食攻略" class="post-image">
+                    </div>
+                </article>
+
+                <!-- 帖子卡片 5 -->
+                <article class="post-card" role="article">
+                    <div class="post-content">
+                        <div class="post-info">
+                            <div class="post-meta">
+                                <span class="post-author">户外达人</span>
+                                <span class="post-time"><i class="far fa-clock mr-1"></i>1周前</span>
+                                <span class="post-category">装备推荐</span>
+                            </div>
+                            <a href="post-detail.html?id=5" class="post-title-link">2024年户外旅行必备装备清单，专业人士推荐的实用好物</a>
+                            <p class="post-excerpt">
+                                户外旅行需要准备的装备很多，但并不是所有东西都值得携带。作为一名有多年户外经验的爱好者，今天我要分享一份经过实战检验的必备装备清单，这些装备轻便实用，能大大提升你的户外体验...
+                            </p>
+                            <div class="post-actions">
+                                <div class="post-action like-btn" aria-label="点赞，当前178个赞" aria-pressed="false">
+                                    <i class="far fa-heart mr-1" aria-hidden="true"></i>
+                                    <span class="like-count">178</span>
+                                </div>
+                                <div class="post-action" aria-label="评论，当前56条评论">
+                                    <i class="far fa-comment mr-1" aria-hidden="true"></i>
+                                    <span>56</span>
+                                </div>
+                                <div class="post-action bookmark-btn" aria-label="收藏帖子" aria-pressed="false">
+                                    <i class="far fa-bookmark mr-1" aria-hidden="true"></i>
+                                    <span>收藏</span>
+                                </div>
+                                <div class="post-action" aria-label="查看次数，当前1,890次">
+                                    <i class="far fa-eye mr-1" aria-hidden="true"></i>
+                                    <span>1,890</span>
+                                </div>
+                            </div>
+                        </div>
+                        <img src="https://picsum.photos/600/400?random=14" alt="2024年户外旅行必备装备清单" class="post-image"
+                            loading="lazy">
+                    </div>
+                </article>
+
+                <!-- 分页 -->
+                <nav class="mt-8" aria-label="分页导航">
+                    <ul class="pagination flex justify-center gap-1">
+                        <li class="pagination-item">
+                            <a href="?page=1"
+                                class="pagination-link p-2 rounded-md hover:bg-gray-100 transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none"
+                                aria-label="上一页"><i class="fas fa-chevron-left" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="pagination-item">
+                            <a href="?page=1"
+                                class="pagination-link p-2 px-4 rounded-md bg-primary-color text-white hover:bg-primary-hover transition-colors duration-200"
+                                aria-current="page">1</a>
+                        </li>
+                        <li class="pagination-item">
+                            <a href="?page=2"
+                                class="pagination-link p-2 px-4 rounded-md hover:bg-gray-100 transition-colors duration-200">2</a>
+                        </li>
+                        <li class="pagination-item">
+                            <a href="?page=3"
+                                class="pagination-link p-2 px-4 rounded-md hover:bg-gray-100 transition-colors duration-200">3</a>
+                        </li>
+                        <li class="pagination-item">
+                            <a href="?page=4"
+                                class="pagination-link p-2 px-4 rounded-md hover:bg-gray-100 transition-colors duration-200">4</a>
+                        </li>
+                        <li class="pagination-item">
+                            <a href="?page=5"
+                                class="pagination-link p-2 px-4 rounded-md hover:bg-gray-100 transition-colors duration-200">5</a>
+                        </li>
+                        <li class="pagination-item">
+                            <a href="?page=2"
+                                class="pagination-link p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+                                aria-label="下一页"><i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+        </main>
+    </div>
+
+    <!-- 浮动发布按钮 -->
+    <div class="floating-btn" onclick="window.location.href='create-post.html'" aria-label="发布新帖子">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer" role="contentinfo">
+        <div class="container mx-auto px-4">
+            <div class="footer-content">
+                <div>
+                    <div class="flex items-center mb-3">
+                        <img src="forum-assets/images/Logo.jpg" alt="无境探索"
+                            class="h-14 w-14 rounded-full mr-3 object-cover" loading="lazy">
+                        <h3 class="footer-logo">无境探索</h3>
+                    </div>
+                    <p class="footer-text">探索未知，分享精彩。无境探索论坛是旅行者的聚集地，在这里你可以分享旅行故事，交流旅行经验，结识志同道合的朋友。</p>
+                    <div class="footer-social" aria-label="社交媒体链接">
+                        <a href="#" class="social-link" aria-label="访问我们的微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link" aria-label="访问我们的微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link" aria-label="访问我们的Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="访问我们的Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">快速链接</h4>
+                    <ul class="footer-links" role="navigation" aria-label="快速链接">
+                        <li class="footer-link-item"><a href="index.html" class="footer-link">首页</a></li>
+                        <li class="footer-link-item"><a href="pages/hot.html" class="footer-link">热门话题</a></li>
+                        <li class="footer-link-item"><a href="pages/latest.html" class="footer-link">最新发布</a>
+                        </li>
+                        <li class="footer-link-item"><a href="pages/categories.html" class="footer-link">全部分类</a>
+                        </li>
+                        <li class="footer-link-item"><a href="pages/active-users.html" class="footer-link">活跃用户</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">关于我们</h4>
+                    <ul class="footer-links" role="navigation" aria-label="关于我们">
+                        <li class="footer-link-item"><a href="pages/about.html" class="footer-link">论坛介绍</a>
+                        </li>
+                        <li class="footer-link-item"><a href="pages/contact.html" class="footer-link">联系我们</a>
+                        </li>
+                        <li class="footer-link-item"><a href="pages/terms.html" class="footer-link">使用条款</a>
+                        </li>
+                        <li class="footer-link-item"><a href="pages/privacy.html" class="footer-link">隐私政策</a>
+                        </li>
+                        <li class="footer-link-item"><a href="pages/help.html" class="footer-link">帮助中心</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">订阅更新</h4>
+                    <p class="footer-text mb-4">订阅我们的新闻通讯，获取最新的旅行资讯和论坛动态。</p>
+                    <form class="flex" action="#" method="post" aria-label="订阅表单">
+                        <label for="email-subscribe" class="sr-only">邮箱地址</label>
+                        <input type="email" id="email-subscribe" placeholder="输入你的邮箱地址" required
+                            class="px-4 py-2 rounded-l-md focus:outline-none flex-1"
+                            aria-describedby="subscribe-description">
+                        <button type="submit" class="bg-accent-color text-white px-4 py-2 rounded-r-md"
+                            aria-label="提交订阅">订阅</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 无境探索论坛. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="forum-assets/js/main.js"></script>
+    <script src="forum-assets/js/scripts.js"></script>
+</body>
+
+</html>
